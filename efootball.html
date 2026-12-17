@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -183,7 +181,7 @@
       position: relative;
       min-height: clamp(260px, 34vw, 430px);
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 12px;
       overflow: hidden;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
       box-shadow: var(--shadow);
@@ -224,7 +222,7 @@
       align-items: end;
       justify-content: space-between;
       gap: 24px;
-      margin: 62px 0 24px;
+      margin: 56px 0 24px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--line);
     }
@@ -250,13 +248,8 @@
       text-align: left;
     }
 
-    .section-divider.limited-promo h2 {
-      color: var(--accent);
-      text-shadow: 0 0 18px rgba(255, 49, 95, 0.28);
-    }
-
     .section-divider.starter-promo {
-      margin-top: 0;
+      margin-top: 12px;
     }
 
     .section-divider.starter-promo h2 {
@@ -275,15 +268,20 @@
       padding-bottom: 36px;
     }
 
+    .promo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-bottom: 18px;
+    }
+
     .card {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       min-height: 270px;
       padding: 22px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 12px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
       box-shadow: var(--shadow);
       overflow: hidden;
@@ -327,11 +325,30 @@
       box-shadow: 0 24px 70px rgba(255, 49, 95, 0.14);
     }
 
+    .card.promo-card {
+      border-color: rgba(255, 209, 102, 0.28);
+      background: linear-gradient(180deg, rgba(255, 209, 102, 0.11), rgba(255, 49, 95, 0.05) 55%, rgba(15, 19, 32, 0.72));
+    }
+
+    .card.promo-card::before {
+      background: linear-gradient(90deg, var(--gold), var(--accent), var(--gold));
+      opacity: 1;
+    }
+
+    .card.promo-card::after {
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.16), transparent 68%);
+    }
+
+    .card.promo-card:hover {
+      border-color: rgba(255, 209, 102, 0.56);
+      box-shadow: 0 24px 70px rgba(255, 209, 102, 0.16);
+    }
+
     .card h3 {
       position: relative;
       z-index: 1;
       margin: 0;
-      min-height: 64px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -349,10 +366,49 @@
       width: 46px;
       height: 46px;
       border: 1px solid rgba(255, 209, 102, 0.35);
-      border-radius: 8px;
+      border-radius: 10px;
       color: var(--gold);
       background: rgba(255, 209, 102, 0.09);
       font-size: 1.35rem;
+    }
+
+    .promo-badges-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .promo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: #061017;
+      background: linear-gradient(90deg, var(--gold), #ffb703);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .once-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 49, 95, 0.14);
+      border: 1px solid rgba(255, 49, 95, 0.4);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #ff6b8b;
+      text-transform: uppercase;
+      width: fit-content;
     }
 
     .price {
@@ -364,8 +420,15 @@
       margin: auto 0 2px;
       padding: 14px 16px;
       border: 1px solid rgba(0, 229, 255, 0.28);
-      border-radius: 8px;
+      border-radius: 10px;
       background: rgba(0, 229, 255, 0.08);
+    }
+
+    .price-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .price-label {
@@ -373,6 +436,18 @@
       font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .promo-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 49, 95, 0.2);
+      border: 1px solid rgba(255, 49, 95, 0.45);
+      color: #ff7a96;
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
@@ -390,6 +465,15 @@
 
     .card.limited-card .price strong {
       color: var(--accent);
+    }
+
+    .card.promo-card .price.has-promo {
+      border-color: rgba(255, 209, 102, 0.38);
+      background: rgba(255, 209, 102, 0.09);
+    }
+
+    .card.promo-card .price.has-promo strong {
+      color: var(--gold);
     }
 
     .best-tag {
@@ -414,11 +498,11 @@
     .pack-details {
       position: relative;
       z-index: 1;
-      min-height: 128px;
+      min-height: 112px;
       margin: 0;
       padding: 14px;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.045);
       color: var(--muted);
       font-size: 0.85rem;
@@ -461,13 +545,13 @@
       justify-content: center;
       width: fit-content;
       gap: 7px;
-      padding: 7px 10px;
-      border: 1px solid rgba(255, 49, 95, 0.25);
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 49, 95, 0.28);
       border-radius: 999px;
-      color: var(--accent);
-      background: rgba(255, 49, 95, 0.08);
+      color: #ff7a96;
+      background: rgba(255, 49, 95, 0.1);
       font-family: "Orbitron", sans-serif;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
     }
 
@@ -481,7 +565,7 @@
       min-height: 46px;
       padding: 12px 18px;
       border: 0;
-      border-radius: 8px;
+      border-radius: 10px;
       color: #061017;
       background: var(--primary);
       box-shadow: 0 14px 36px rgba(0, 229, 255, 0.22);
@@ -507,102 +591,261 @@
       box-shadow: 0 18px 42px rgba(255, 49, 95, 0.32);
     }
 
-    footer {
-      margin-top: 38px;
-      padding: 36px min(5vw, 64px);
-      border-top: 1px solid var(--line);
-      color: rgba(255, 255, 255, 0.52);
-      background: rgba(3, 4, 8, 0.78);
-      text-align: center;
+    .card.promo-card .btn-order {
+      color: #061017;
+      background: linear-gradient(90deg, var(--gold), #ffb703);
+      box-shadow: 0 14px 36px rgba(255, 209, 102, 0.24);
     }
 
-    .messenger {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 2000;
+    .card.promo-card .btn-order:hover {
+      box-shadow: 0 18px 42px rgba(255, 209, 102, 0.35);
+    }
+
+    /* ── PROMO FIN D'ANNÉE HEADER ── */
+    @keyframes pulse-border {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.16);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(255, 209, 102, 0.24);
+      }
+    }
+
+    .new-promo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 209, 102, 0.48);
+      background: linear-gradient(90deg, rgba(255, 49, 95, 0.14), rgba(255, 209, 102, 0.14), rgba(255, 49, 95, 0.14));
+      animation: pulse-border 2.6s ease-in-out infinite;
+    }
+
+    .new-promo-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .new-promo-header h2 {
+      margin: 0;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.15rem, 3vw, 1.7rem);
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .new-promo-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .new-promo-header .promo-expires {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 49, 95, 0.4);
+      background: rgba(255, 49, 95, 0.12);
+      font-family: "Orbitron", sans-serif;
+      font-size: 0.78rem;
+      color: #ff7a96;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* ── COMBINED 3-IN-1 PACK CONNECTOR & CARD ── */
+    .bundle-connector {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #0084ff;
-      box-shadow: 0 10px 25px rgba(0, 132, 255, 0.4);
-      transition: transform 0.25s ease;
+      gap: 12px;
+      margin: 4px 0 14px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .messenger:hover {
-      transform: translateY(-3px) scale(1.05);
+    .bundle-connector::before,
+    .bundle-connector::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.45), transparent);
     }
 
-    @media (max-width: 860px) {
-      nav {
-        align-items: flex-start;
-      }
-
-      .header-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-art {
-        min-height: 260px;
-      }
-
-      .section-divider {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .section-divider p,
-      html[dir="rtl"] .section-divider p {
-        text-align: left;
-      }
+    .bundle-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 36px;
+      padding: 24px 26px;
+      border: 2px solid rgba(255, 209, 102, 0.55);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 49, 95, 0.18), transparent 45%),
+        linear-gradient(135deg, rgba(255, 209, 102, 0.14), rgba(20, 25, 42, 0.94) 55%, rgba(255, 49, 95, 0.12));
+      box-shadow: 0 24px 70px rgba(255, 209, 102, 0.12);
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    @media (max-width: 560px) {
-      nav {
-        padding: 12px 16px;
-      }
+    .bundle-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+    }
 
-      .logo {
-        font-size: 0.92rem;
-      }
+    .bundle-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 28px 80px rgba(255, 209, 102, 0.2);
+    }
 
-      .logo::before {
-        width: 34px;
-        height: 34px;
-      }
+    .bundle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-      .nav-actions {
-        gap: 7px;
-      }
+    .bundle-top-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-      .lang-toggle,
-      .btn-back {
-        min-height: 34px;
-        padding: 8px 10px;
-        font-size: 0.72rem;
-      }
+    .bundle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #061017;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
 
-      .header {
-        padding-top: 34px;
-      }
+    .bundle-info h3 {
+      margin: 0;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      color: #fff;
+      line-height: 1.2;
+    }
 
-      .grid {
-        grid-template-columns: 1fr;
-      }
+    .bundle-info h3 span {
+      color: var(--gold);
+    }
 
-      .card {
-        min-height: 250px;
-      }
+    .bundle-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
 
-      .messenger {
-        right: 18px;
-        bottom: 18px;
-        width: 54px;
-        height: 54px;
-      }
+    .bundle-equation {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .eq-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .eq-chip small {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .eq-op {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .eq-total {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      background: rgba(255, 209, 102, 0.15);
+      color: var(--gold);
+      font-family: "Orbitron", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .bundle-action {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 12px;
+      min-width: 240px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: rgba(7, 8, 15, 0.55);
+    }
+
+    .bundle-price-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bundle-price-box .price-label {
+      color: var(--muted);
+    }
+
+    .bundle-price-box strong {
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .bundle-action .btn-order {
+      color: #061017;
+      background: linear-gradient(90deg, var(--gold), #ffb703);
+      box-shadow: 0 14px 36px rgba(255, 209, 102, 0.28);
+    }
+
+    .bundle-action .btn-order:hover {
+      box-shadow: 0 18px 44px rgba(255, 209, 102, 0.38);
     }
 
     /* ── PLATFORM NOTICE ── */
@@ -611,7 +854,7 @@
       grid-template-columns: auto 1fr;
       gap: 18px;
       align-items: center;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
       padding: 20px 24px;
       border-radius: 12px;
       border: 2px solid rgba(255, 180, 0, 0.55);
@@ -684,48 +927,132 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(255,49,95,0.18);
-      border: 1px solid rgba(255,49,95,0.4);
+      background: rgba(255, 49, 95, 0.18);
+      border: 1px solid rgba(255, 49, 95, 0.4);
       color: var(--accent);
       font-size: 0.75rem;
       font-weight: 900;
     }
 
+    footer {
+      margin-top: 38px;
+      padding: 36px min(5vw, 64px);
+      border-top: 1px solid var(--line);
+      color: rgba(255, 255, 255, 0.52);
+      background: rgba(3, 4, 8, 0.78);
+      text-align: center;
+    }
+
+    .messenger {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #0084ff;
+      box-shadow: 0 10px 25px rgba(0, 132, 255, 0.4);
+      transition: transform 0.25s ease;
+    }
+
+    .messenger:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    @media (max-width: 920px) {
+      .promo-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+
+      .bundle-card {
+        grid-template-columns: 1fr;
+      }
+
+      .bundle-action {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 860px) {
+      nav {
+        align-items: flex-start;
+      }
+
+      .header-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 260px;
+      }
+
+      .section-divider {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-divider p,
+      html[dir="rtl"] .section-divider p {
+        text-align: left;
+      }
+    }
+
     @media (max-width: 560px) {
+      nav {
+        padding: 12px 16px;
+      }
+
+      .logo {
+        font-size: 0.92rem;
+      }
+
+      .logo::before {
+        width: 34px;
+        height: 34px;
+      }
+
+      .nav-actions {
+        gap: 7px;
+      }
+
+      .lang-toggle,
+      .btn-back {
+        min-height: 34px;
+        padding: 8px 10px;
+        font-size: 0.72rem;
+      }
+
+      .header {
+        padding-top: 34px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 250px;
+      }
+
       .platform-notice {
         grid-template-columns: 1fr;
         gap: 12px;
       }
-      .platform-notice-icon { display: none; }
-    }
 
-    /* ── NEW PROMO SECTION ── */
-    .new-promo-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding: 16px 20px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 209, 102, 0.4);
-      background: linear-gradient(90deg, rgba(255,49,95,0.1), rgba(255,209,102,0.12), rgba(255,49,95,0.1));
-      animation: pulse-border 2.4s ease-in-out infinite;
-    }
+      .platform-notice-icon {
+        display: none;
+      }
 
-    .new-promo-header h2 {
-      margin: 0;
-      font-family: "Orbitron", sans-serif;
-      font-size: clamp(1.1rem, 3vw, 1.6rem);
-      color: var(--gold);
-      letter-spacing: 0;
-    }
-
-    .new-promo-header .promo-expires {
-      margin-left: auto;
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 700;
-      white-space: nowrap;
+      .messenger {
+        right: 18px;
+        bottom: 18px;
+        width: 54px;
+        height: 54px;
+      }
     }
   </style>
 </head>
@@ -735,14 +1062,14 @@
   <a href="index.html" class="logo">ISM STORE</a>
   <div class="nav-actions">
     <button class="lang-toggle" type="button" onclick="toggleLang()">AR | EN</button>
-    <a href="index.html" class="btn-back">HOME</a>
+    <a href="index.html" class="btn-back" id="homeBtn">HOME</a>
   </div>
 </nav>
 
 <section class="header">
   <div class="container header-grid">
     <div class="header-copy">
-      <p class="eyebrow">KONAMI OFFICIAL RECHARGE</p>
+      <p class="eyebrow" id="eyebrowText">KONAMI OFFICIAL RECHARGE</p>
       <h1 id="pageTitle">eFootball Mobile Coins</h1>
       <p class="header-note" id="pageNote">Official mobile coins and limited packs with clear prices.</p>
     </div>
@@ -754,100 +1081,141 @@
 
 <main class="container">
 
+  <!-- ══ PROMO FIN D'ANNÉE (Top of page • Auto-expires after 27d 16h) ══ -->
+  <section id="finAnneeWrapper" aria-label="Promo Fin d'Année">
+    <div class="new-promo-header" id="finAnneePromoSection">
+      <div class="new-promo-title-group">
+        <span style="font-size:1.7rem">🔥</span>
+        <div>
+          <h2 id="finAnneeTitle">PROMO FIN D'ANNÉE</h2>
+          <p class="new-promo-sub" id="finAnneeSub">Offres limitées — chaque offre est valable <strong>1 seule fois</strong> par compte.</p>
+        </div>
+      </div>
+      <span class="promo-expires">&#9203; <span id="finAnneeExpireLabel">Expire dans :</span> <span id="finAnneeGlobalTimer">--d --h --m --s</span></span>
+    </div>
+
+    <div class="grid promo-grid" id="finAnneeGrid">
+
+      <!-- PROMO 1 : 190 Coins -->
+      <div class="card promo-card" id="promoCard190">
+        <div class="promo-badges-row">
+          <span class="promo-tag">🔥 PROMO</span>
+          <span class="once-pill" data-once-label>✋ 1 seul fois</span>
+        </div>
+        <h3>190 <span class="coin-icon">&#x1FA99;</span></h3>
+        <div class="countdown-box">&#9201; <span id="timer-promo190">--d --h --m --s</span></div>
+        <div class="pack-details">
+          <span class="pack-label">Contents:</span>
+          <ul>
+            <li id="promo190Item1">190 eFootball Coins &#x1FA99;</li>
+            <li data-promo-once-desc>Offre Promo Fin d'Année — <strong>1 seule fois</strong></li>
+          </ul>
+        </div>
+        <div class="price has-promo">
+          <div class="price-label-row"><span class="price-label">Price</span><span class="promo-pill">PROMO</span></div>
+          <strong>5 DT</strong>
+        </div>
+        <button class="btn-order" onclick="order('190 Coins — PROMO Fin d\'Année (1 seul fois)', '5 DT')">ORDER NOW</button>
+      </div>
+
+      <!-- PROMO 2 : 800 Coins -->
+      <div class="card promo-card" id="promoCard800">
+        <div class="promo-badges-row">
+          <span class="promo-tag">🔥 PROMO</span>
+          <span class="once-pill" data-once-label>✋ 1 seul fois</span>
+        </div>
+        <h3>800 <span class="coin-icon">&#x1FA99;</span></h3>
+        <div class="countdown-box">&#9201; <span id="timer-promo800">--d --h --m --s</span></div>
+        <div class="pack-details">
+          <span class="pack-label">Contents:</span>
+          <ul>
+            <li id="promo800Item1">800 eFootball Coins &#x1FA99;</li>
+            <li data-promo-once-desc>Offre Promo Fin d'Année — <strong>1 seule fois</strong></li>
+          </ul>
+        </div>
+        <div class="price has-promo">
+          <div class="price-label-row"><span class="price-label">Price</span><span class="promo-pill">PROMO</span></div>
+          <strong>20 DT</strong>
+        </div>
+        <button class="btn-order" onclick="order('800 Coins — PROMO Fin d\'Année (1 seul fois)', '20 DT')">ORDER NOW</button>
+      </div>
+
+      <!-- PROMO 3 : 1500 Coins -->
+      <div class="card promo-card" id="promoCard1500">
+        <div class="promo-badges-row">
+          <span class="promo-tag">🔥 PROMO</span>
+          <span class="once-pill" data-once-label>✋ 1 seul fois</span>
+        </div>
+        <h3>1 500 <span class="coin-icon">&#x1FA99;</span></h3>
+        <div class="countdown-box">&#9201; <span id="timer-promo1500">--d --h --m --s</span></div>
+        <div class="pack-details">
+          <span class="pack-label">Contents:</span>
+          <ul>
+            <li id="promo1500Item1">1 500 eFootball Coins &#x1FA99;</li>
+            <li data-promo-once-desc>Offre Promo Fin d'Année — <strong>1 seule fois</strong></li>
+          </ul>
+        </div>
+        <div class="price has-promo">
+          <div class="price-label-row"><span class="price-label">Price</span><span class="promo-pill">PROMO</span></div>
+          <strong>35 DT</strong>
+        </div>
+        <button class="btn-order" onclick="order('1500 Coins — PROMO Fin d\'Année (1 seul fois)', '35 DT')">ORDER NOW</button>
+      </div>
+
+    </div>
+
+    <!-- Combined 3-in-1 Full Pack directly underneath the 3 offers -->
+    <div class="bundle-connector" id="bundleConnectorText">Les 3 offres réunies en 1 seul pack complet</div>
+
+    <div class="bundle-card" id="finAnneeBundleCard">
+      <div class="bundle-info">
+        <div class="bundle-top-tags">
+          <span class="bundle-badge" id="bundleBadgeText">🔥 PACK COMPLET • LES 3 OFFRES</span>
+          <span class="once-pill" data-once-label>✋ 1 seul fois</span>
+          <div class="countdown-box">&#9201; <span id="timer-promo-bundle">--d --h --m --s</span></div>
+        </div>
+        <h3 id="bundleTitle">2 490 Coins &#x1FA99; <span>— Les 3 Offres Ensemble</span></h3>
+        <p class="bundle-desc" id="bundleDesc">
+          Commande directement les 3 offres Promo Fin d'Année ci-dessus en une seule fois (chaque offre est valable 1 seule fois).
+        </p>
+        <div class="bundle-equation" aria-label="190 plus 800 plus 1500 equals 2490 coins">
+          <span class="eq-chip">190 &#x1FA99; <small>(5 DT)</small></span>
+          <span class="eq-op">+</span>
+          <span class="eq-chip">800 &#x1FA99; <small>(20 DT)</small></span>
+          <span class="eq-op">+</span>
+          <span class="eq-chip">1 500 &#x1FA99; <small>(35 DT)</small></span>
+          <span class="eq-op">=</span>
+          <span class="eq-total">2 490 &#x1FA99;</span>
+        </div>
+      </div>
+
+      <div class="bundle-action">
+        <div class="bundle-price-box">
+          <span class="price-label">Price</span>
+          <strong>60 DT</strong>
+        </div>
+        <button class="btn-order" id="bundleOrderBtn" onclick="order('Pack Complet PROMO Fin d\'Année — Les 3 Offres (190 + 800 + 1500 = 2490 Coins)', '60 DT')">ORDER ALL 3 (60 DT)</button>
+      </div>
+    </div>
+  </section>
+  <!-- ══ FIN PROMO FIN D'ANNÉE ══ -->
+
   <!-- ══ PLATFORM NOTICE: Android ≠ iOS ══ -->
   <div class="platform-notice" role="alert" aria-label="Important platform notice">
-    <div class="platform-notice-icon">⚠️</div>
+    <div class="platform-notice-icon">&#9888;&#65039;</div>
     <div class="platform-notice-body">
-      <strong>⚠️ Coins Android ≠ Coins iOS — Plateformes Séparées !</strong>
-      <p>
+      <strong id="platformTitle">&#9888;&#65039; Coins Android &#8800; Coins iOS — Plateformes Séparées !</strong>
+      <p id="platformDesc">
         Les eFootball Coins achetés sur <strong style="color:#3ddc84">Android</strong> ne fonctionnent <strong>PAS</strong> sur <strong style="color:#78a0ff">iOS (iPhone)</strong> et vice-versa.
         Chaque plateforme a son propre compte de coins. Précise ta plateforme lors de ta commande.
       </p>
       <div class="platform-row">
         <span class="platform-pill android"><span class="pill-emoji">🤖</span> Android</span>
-        <span class="platform-notice-sep">≠</span>
+        <span class="platform-notice-sep">&#8800;</span>
         <span class="platform-pill ios"><span class="pill-emoji">🍎</span> iOS / iPhone</span>
       </div>
     </div>
   </div>
-
-  <!-- ══ NOUVELLES OFFRES PROMO — THIERRY HENRY ══ -->
-  <div class="new-promo-header" id="henryPromoSection">
-    <span style="font-size:1.5rem">🔥</span>
-    <h2>Offres PROMO — Pack Thierry Henry</h2>
-    <span class="promo-expires">⏳ Expire : <span id="henryGlobalTimer">--d --h --m --s</span></span>
-  </div>
-
-  <div class="grid" id="henryPromoGrid">
-
-    <!-- PROMO Henry 1 : 500 Coins -->
-    <div class="card promo-card" id="henryCard500">
-      <span class="promo-tag">🔥 PROMO</span>
-      <div style="position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(255,49,95,0.12);border:1px solid rgba(255,49,95,0.35);font-size:0.7rem;font-weight:900;color:#ff315f;text-transform:uppercase;width:fit-content;">✋ 1 seul fois</div>
-      <h3>500 <span class="coin-icon">&#x1FA99;</span></h3>
-      <div class="countdown-box">&#9201; <span id="timer-henry500">--d --h --m --s</span></div>
-      <div class="pack-details">
-        <span class="pack-label">Contents:</span>
-        <ul>
-          <li>500 eFootball Coins &#x1FA99;</li>
-          <li>Pack Spécial Thierry Henry 🏆</li>
-          <li>Thierry Henry (113 OVR)</li>
-        </ul>
-      </div>
-      <div class="price has-promo">
-        <div class="price-label-row"><span class="price-label">Price</span><span class="promo-pill">PROMO</span></div>
-        <strong>15 DT</strong>
-      </div>
-      <button class="btn-order" onclick="order('500 Coins — PROMO Thierry Henry (1 seul fois)', '15 DT')">ORDER NOW</button>
-    </div>
-
-    <!-- PROMO Henry 2 : 1500 Coins -->
-    <div class="card promo-card" id="henryCard1500">
-      <span class="promo-tag">🔥 PROMO</span>
-      <div style="position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(255,49,95,0.12);border:1px solid rgba(255,49,95,0.35);font-size:0.7rem;font-weight:900;color:#ff315f;text-transform:uppercase;width:fit-content;">✋ 1 seul fois</div>
-      <h3>1 500 <span class="coin-icon">&#x1FA99;</span></h3>
-      <div class="countdown-box">&#9201; <span id="timer-henry1500">--d --h --m --s</span></div>
-      <div class="pack-details">
-        <span class="pack-label">Contents:</span>
-        <ul>
-          <li>1 500 eFootball Coins &#x1FA99;</li>
-          <li>Pack Spécial Thierry Henry 🏆</li>
-          <li>Thierry Henry (113 OVR)</li>
-          <li>Bonus Spéciaux + Contenus Exclusifs</li>
-        </ul>
-      </div>
-      <div class="price has-promo">
-        <div class="price-label-row"><span class="price-label">Price</span><span class="promo-pill">PROMO</span></div>
-        <strong>35 DT</strong>
-      </div>
-      <button class="btn-order" onclick="order('1500 Coins — PROMO Thierry Henry (1 seul fois)', '35 DT')">ORDER NOW</button>
-    </div>
-
-    <!-- PROMO Henry 3 : 4500 Coins -->
-    <div class="card promo-card" id="henryCard4500">
-      <span class="best-tag">Best Value</span>
-      <span class="promo-tag" style="top:14px;left:auto;right:14px;">🔥 PROMO</span>
-      <div style="position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(255,49,95,0.12);border:1px solid rgba(255,49,95,0.35);font-size:0.7rem;font-weight:900;color:#ff315f;text-transform:uppercase;width:fit-content;">✋ 1 seul fois</div>
-      <h3>4 500 <span class="coin-icon">&#x1FA99;</span></h3>
-      <div class="countdown-box">&#9201; <span id="timer-henry4500">--d --h --m --s</span></div>
-      <div class="pack-details">
-        <span class="pack-label">Contents:</span>
-        <ul>
-          <li>4 500 eFootball Coins &#x1FA99;</li>
-          <li>Pack Spécial Thierry Henry 🏆</li>
-          <li>Thierry Henry (113 OVR)</li>
-          <li>Bonus Spéciaux + Contenus Exclusifs</li>
-        </ul>
-      </div>
-      <div class="price has-promo">
-        <div class="price-label-row"><span class="price-label">Price</span><span class="promo-pill">PROMO</span></div>
-        <strong>95 DT</strong>
-      </div>
-      <button class="btn-order" onclick="order('4500 Coins — PROMO Thierry Henry (1 seul fois)', '95 DT')">ORDER NOW</button>
-    </div>
-
-  </div>
-  <!-- ══ FIN NOUVELLES OFFRES PROMO ══ -->
 
   <div class="section-divider starter-promo">
     <h2 id="starterTitle">Featured Starter Packs</h2>
@@ -856,7 +1224,7 @@
 
   <div class="grid starter-grid">
     <div class="card limited-card starter-card">
-      <span class="best-tag">Starter</span>
+      <span class="best-tag" id="badgeStarter">Starter</span>
       <h3 id="packTitleSuarez">Luis Suárez Starter Set</h3>
       <div class="pack-details">
         <span class="pack-label">Contents:</span>
@@ -872,7 +1240,7 @@
     </div>
 
     <div class="card limited-card starter-card">
-      <span class="best-tag">Premium</span>
+      <span class="best-tag" id="badgePremium">Premium</span>
       <h3 id="packTitleCasillas">Iker Casillas Starter Set</h3>
       <div class="pack-details">
         <span class="pack-label">Contents:</span>
@@ -895,67 +1263,15 @@
   </div>
 
   <div class="grid">
-  <div class="card"><h3>100 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>5 DT</strong></div><button class="btn-order" onclick="order('100 Coins Pack', '5 DT')">ORDER NOW</button></div>
-  <div class="card"><h3>300 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>15 DT</strong></div><button class="btn-order" onclick="order('300 Coins Pack', '15 DT')">ORDER NOW</button></div>
-  <div class="card"><h3>500 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>20 DT</strong></div><button class="btn-order" onclick="order('500 Coins Pack', '20 DT')">ORDER NOW</button></div>
-  <div class="card"><h3>1000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>37 DT</strong></div><button class="btn-order" onclick="order('1000 Coins Pack', '37 DT')">ORDER NOW</button></div>
-  <div class="card"><h3>2000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>70 DT</strong></div><button class="btn-order" onclick="order('2000 Coins Pack', '70 DT')">ORDER NOW</button></div>
-  <div class="card"><h3>3000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>100 DT</strong></div><button class="btn-order" onclick="order('3000 Coins Pack', '100 DT')">ORDER NOW</button></div>
-  <div class="card"><h3>5000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>155 DT</strong></div><button class="btn-order" onclick="order('5000 Coins Pack', '155 DT')">ORDER NOW</button></div>
-  <div class="card"><h3>10000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>295 DT</strong></div><button class="btn-order" onclick="order('10000 Coins Pack', '295 DT')">ORDER NOW</button></div>
-  <div class="card"><span class="best-tag">Best Value</span><h3>15000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>435 DT</strong></div><button class="btn-order" onclick="order('15000 Coins Pack', '435 DT')">ORDER NOW</button></div>
-</div>
-
-  <div class="section-divider limited-promo">
-    <h2 id="limitedTitle">Limited Special Offers</h2>
-    <p id="limitedNote">Special packs stay visible while their timers are still active.</p>
-  </div>
-
-  <div class="grid">
-    <div class="card limited-card">
-      <div class="countdown-box">&#9201; <span id="timer-nunez">--d --h --m --s</span></div>
-      <h3 id="packTitleNunez">Starter Set: Darwin Núñez</h3>
-      <div class="pack-details">
-        <span class="pack-label">Contents:</span>
-        <ul>
-          <li>50 Paid Coins &#x1FA99;</li>
-          <li>Darwin Núñez (CF - 98 Overall)</li>
-        </ul>
-      </div>
-      <div class="price"><span class="price-label">Price</span><strong>5 DT</strong></div>
-      <button class="btn-order" onclick="order('Starter Set: Darwin Núñez Pack', '5 DT')">ORDER NOW</button>
-    </div>
-
-    <div class="card limited-card">
-      <div class="countdown-box">&#9201; <span id="timer-alaba">--d --h --m --s</span></div>
-      <h3 id="packTitleAlaba">Starter Set: David Alaba</h3>
-      <div class="pack-details">
-        <span class="pack-label">Contents:</span>
-        <ul>
-          <li>100 Paid Coins &#x1FA99;</li>
-          <li>David Alaba (CB - 98 Overall)</li>
-          <li>+ 3 Featured Players</li>
-        </ul>
-      </div>
-      <div class="price"><span class="price-label">Price</span><strong>15 DT</strong></div>
-      <button class="btn-order" onclick="order('Starter Set: David Alaba Pack', '15 DT')">ORDER NOW</button>
-    </div>
-
-    <div class="card limited-card">
-      <div class="countdown-box">&#9201; <span id="timer-mourinho">--d --h --m --s</span></div>
-      <h3 id="packTitleMourinho">Mourinho Set</h3>
-      <div class="pack-details">
-        <span class="pack-label">Contents:</span>
-        <ul>
-          <li>150 Paid Coins &#x1FA99;</li>
-          <li>José Mourinho (Manager)</li>
-          <li>Heung-min Son (LMF)</li>
-          <li>Memphis Depay (AMF)</li>
-        </ul>
-      </div>
-      <div class="price"><span class="price-label">Price</span><strong>22 DT</strong></div>
-      <button class="btn-order" onclick="order('Mourinho Premium Manager Set', '22 DT')">ORDER NOW</button>
-    </div>
+    <div class="card"><h3>100 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>5 DT</strong></div><button class="btn-order" onclick="order('100 Coins Pack', '5 DT')">ORDER NOW</button></div>
+    <div class="card"><h3>300 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>15 DT</strong></div><button class="btn-order" onclick="order('300 Coins Pack', '15 DT')">ORDER NOW</button></div>
+    <div class="card"><h3>500 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>20 DT</strong></div><button class="btn-order" onclick="order('500 Coins Pack', '20 DT')">ORDER NOW</button></div>
+    <div class="card"><h3>1000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>37 DT</strong></div><button class="btn-order" onclick="order('1000 Coins Pack', '37 DT')">ORDER NOW</button></div>
+    <div class="card"><h3>2000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>70 DT</strong></div><button class="btn-order" onclick="order('2000 Coins Pack', '70 DT')">ORDER NOW</button></div>
+    <div class="card"><h3>3000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>100 DT</strong></div><button class="btn-order" onclick="order('3000 Coins Pack', '100 DT')">ORDER NOW</button></div>
+    <div class="card"><h3>5000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>155 DT</strong></div><button class="btn-order" onclick="order('5000 Coins Pack', '155 DT')">ORDER NOW</button></div>
+    <div class="card"><h3>10000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>295 DT</strong></div><button class="btn-order" onclick="order('10000 Coins Pack', '295 DT')">ORDER NOW</button></div>
+    <div class="card"><span class="best-tag" id="badgeBestValue">Best Value</span><h3>15000 <span class="coin-icon">&#x1FA99;</span></h3><div class="price"><span class="price-label">Price</span><strong>435 DT</strong></div><button class="btn-order" onclick="order('15000 Coins Pack', '435 DT')">ORDER NOW</button></div>
   </div>
 </main>
 
@@ -995,124 +1311,156 @@ Thank you!`
 
   const langData = {
     en: {
+      home: "HOME",
       title: "eFootball Mobile Coins",
       note: "Official mobile coins and limited packs with clear prices.",
+      finAnneeTitle: "PROMO FIN D'ANNÉE",
+      finAnneeSub: 'Limited offers — each offer can be claimed <strong>1 time only</strong> per account.',
+      finAnneeExpireLabel: "Expires in:",
+      onceLabel: "✋ 1 seul fois",
+      promoOnceDesc: 'Promo Fin d\'Année — <strong>1 time only</strong>',
+      bundleConnector: "All 3 offers combined in 1 full pack",
+      bundleBadge: "🔥 FULL PACK • ALL 3 OFFERS",
+      bundleTitle: '2 490 Coins &#x1FA99; <span>— All 3 Offers Combined</span>',
+      bundleDesc: "Order all 3 Promo Fin d'Année offers above together in one click (each offer is valid 1 time only).",
+      bundleBtn: "ORDER ALL 3 (60 DT)",
+      platformTitle: "⚠️ Android Coins ≠ iOS Coins — Separate Platforms!",
+      platformDesc: 'eFootball Coins purchased on <strong style="color:#3ddc84">Android</strong> do <strong>NOT</strong> work on <strong style="color:#78a0ff">iOS (iPhone)</strong> and vice-versa. Each platform has its own coin balance. Please specify your platform when ordering.',
       starterTitle: "Featured Starter Packs",
       starterNote: "Start strong with player sets, coins, and flexible local payment.",
       sectionTitle: "Standard Recharge",
       sectionNote: "Choose your coins pack and send the order directly through Messenger.",
-      limitedTitle: "Limited Special Offers",
-      limitedNote: "Special packs stay visible while their timers are still active.",
       suarezTitle: "Luis Suárez Starter Set",
       casillasTitle: "Iker Casillas Starter Set",
-      nunezTitle: "Starter Set: Darwin Núñez",
-      alabaTitle: "Starter Set: David Alaba",
-      mourinhoTitle: "Mourinho Set",
       label: "Contents:",
       price: "Price",
+      orderBtn: "ORDER NOW",
+      bestValue: "Best Value",
+      starterBadge: "Starter",
+      premiumBadge: "Premium",
       d: "d", h: "h", m: "m", s: "s"
     },
     ar: {
+      home: "الرئيسية",
       title: "كوينز eFootball موبايل",
       note: "كوينز وباقات محدودة بأسعار واضحة.",
+      finAnneeTitle: "عروض نهاية السنة • PROMO FIN D'ANNÉE",
+      finAnneeSub: 'عروض محدودة — كل عرض يُشحن <strong>مرة واحدة فقط</strong> لكل حساب.',
+      finAnneeExpireLabel: "ينتهي خلال :",
+      onceLabel: "✋ مرة واحدة فقط",
+      promoOnceDesc: 'عرض نهاية السنة — <strong>مرة واحدة فقط</strong>',
+      bundleConnector: "العروض الثلاثة معًا في باقة واحدة كاملة",
+      bundleBadge: "🔥 الباقة الكاملة • الـ 3 عروض",
+      bundleTitle: '2,490 كوينز &#x1FA99; <span>— الـ 3 عروض معًا</span>',
+      bundleDesc: "اطلب العروض الثلاثة المذكورة أعلاه دفعة واحدة في طلب واحد (كل عرض متاح مرة واحدة فقط).",
+      bundleBtn: "اطلب الـ 3 عروض معًا (60 DT)",
+      platformTitle: "⚠️ كوينز أندرويد ≠ كوينز iOS — منصات منفصلة!",
+      platformDesc: 'الكوينز المشحونة على <strong style="color:#3ddc84">Android</strong> لا تعمل على <strong style="color:#78a0ff">iOS (iPhone)</strong> والعكس صحيح. يرجى تحديد منصتك عند الطلب.',
       starterTitle: "باقات البداية المميزة",
       starterNote: "ابدأ بقوة مع لاعبين، كوينز، وطرق دفع محلية مرنة.",
       sectionTitle: "شحن عادي",
       sectionNote: "اختار الباقة وابعت الطلب مباشرة عبر Messenger.",
-      limitedTitle: "عروض خاصة لفترة محدودة",
-      limitedNote: "العروض تبقى ظاهرة ما دام الوقت متاح.",
       suarezTitle: "مجموعة البداية: لويس سواريز",
       casillasTitle: "مجموعة البداية: إيكر كاسياس",
-      nunezTitle: "مجموعة البداية: داروين نونيز",
-      alabaTitle: "مجموعة البداية: ديفيد ألابا",
-      mourinhoTitle: "مجموعة مورينيو",
       label: "محتويات الباقة:",
       price: "السعر",
+      orderBtn: "اطلب الآن",
+      bestValue: "أفضل قيمة",
+      starterBadge: "بداية",
+      premiumBadge: "مميزة",
       d: "يوم", h: "س", m: "د", s: "ث"
     }
   };
 
   function toggleLang() {
     lang = lang === "en" ? "ar" : "en";
+    const t = langData[lang];
+
     document.documentElement.setAttribute("lang", lang);
     document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
 
-    document.getElementById("pageTitle").innerText = langData[lang].title;
-    document.getElementById("pageNote").innerText = langData[lang].note;
-    document.getElementById("starterTitle").innerText = langData[lang].starterTitle;
-    document.getElementById("starterNote").innerText = langData[lang].starterNote;
-    document.getElementById("sectionTitle").innerText = langData[lang].sectionTitle;
-    document.getElementById("sectionNote").innerText = langData[lang].sectionNote;
-    document.getElementById("limitedTitle").innerText = langData[lang].limitedTitle;
-    document.getElementById("limitedNote").innerText = langData[lang].limitedNote;
-    document.getElementById("packTitleSuarez").innerText = langData[lang].suarezTitle;
-    document.getElementById("packTitleCasillas").innerText = langData[lang].casillasTitle;
-    document.getElementById("packTitleNunez").innerText = langData[lang].nunezTitle;
-    document.getElementById("packTitleAlaba").innerText = langData[lang].alabaTitle;
-    document.getElementById("packTitleMourinho").innerText = langData[lang].mourinhoTitle;
+    document.getElementById("homeBtn").innerText = t.home;
+    document.getElementById("pageTitle").innerText = t.title;
+    document.getElementById("pageNote").innerText = t.note;
+    document.getElementById("finAnneeTitle").innerText = t.finAnneeTitle;
+    document.getElementById("finAnneeSub").innerHTML = t.finAnneeSub;
+    document.getElementById("finAnneeExpireLabel").innerText = t.finAnneeExpireLabel;
+    document.getElementById("bundleConnectorText").innerText = t.bundleConnector;
+    document.getElementById("bundleBadgeText").innerText = t.bundleBadge;
+    document.getElementById("bundleTitle").innerHTML = t.bundleTitle;
+    document.getElementById("bundleDesc").innerText = t.bundleDesc;
+    document.getElementById("bundleOrderBtn").innerText = t.bundleBtn;
+    document.getElementById("platformTitle").innerText = t.platformTitle;
+    document.getElementById("platformDesc").innerHTML = t.platformDesc;
+    document.getElementById("starterTitle").innerText = t.starterTitle;
+    document.getElementById("starterNote").innerText = t.starterNote;
+    document.getElementById("sectionTitle").innerText = t.sectionTitle;
+    document.getElementById("sectionNote").innerText = t.sectionNote;
+    document.getElementById("packTitleSuarez").innerText = t.suarezTitle;
+    document.getElementById("packTitleCasillas").innerText = t.casillasTitle;
+    document.getElementById("badgeStarter").innerText = t.starterBadge;
+    document.getElementById("badgePremium").innerText = t.premiumBadge;
+    document.getElementById("badgeBestValue").innerText = t.bestValue;
+
+    document.querySelectorAll("[data-once-label]").forEach((el) => {
+      el.innerText = t.onceLabel;
+    });
+
+    document.querySelectorAll("[data-promo-once-desc]").forEach((el) => {
+      el.innerHTML = t.promoOnceDesc;
+    });
 
     document.querySelectorAll(".pack-label").forEach((label) => {
-      label.innerText = langData[lang].label;
+      label.innerText = t.label;
     });
 
     document.querySelectorAll(".price-label").forEach((label) => {
-      label.innerText = langData[lang].price;
+      label.innerText = t.price;
+    });
+
+    document.querySelectorAll(".btn-order").forEach((btn) => {
+      if (btn.id !== "bundleOrderBtn") {
+        btn.innerText = t.orderBtn;
+      }
     });
 
     renderLiveTimers();
   }
 
-  const deadlineNunezAlaba = new Date("2026-07-30T02:00:00+01:00").getTime();
-  const deadlineMourinho = new Date("2026-08-06T02:00:00+01:00").getTime();
-  // ── PROMO THIERRY HENRY (expire 3 Dec 2026 ~01:27 UTC) ──
-  const deadlineHenryPromo = new Date("2026-12-03T01:27:00Z").getTime();
+  // ── PROMO FIN D'ANNÉE : expires after 27d 16h (2027-01-14 09:00 Tunisia time UTC+1) ──
+  const deadlineFinAnnee = new Date("2027-01-14T09:00:00+01:00").getTime();
+
+  function formatDuration(diff) {
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    return `${days}${langData[lang].d} ${hours}${langData[lang].h} ${minutes}${langData[lang].m} ${seconds}${langData[lang].s}`;
+  }
 
   function renderLiveTimers() {
     const currentTime = Date.now();
+    const diff = deadlineFinAnnee - currentTime;
+    const wrapper = document.getElementById("finAnneeWrapper");
 
-    displayCalculatedTime(deadlineNunezAlaba - currentTime, document.getElementById("timer-nunez"));
-    displayCalculatedTime(deadlineNunezAlaba - currentTime, document.getElementById("timer-alaba"));
-    displayCalculatedTime(deadlineMourinho - currentTime, document.getElementById("timer-mourinho"));
-
-    // Timers Thierry Henry Promo
-    displayCalculatedTime(deadlineHenryPromo - currentTime, document.getElementById("timer-henry500"));
-    displayCalculatedTime(deadlineHenryPromo - currentTime, document.getElementById("timer-henry1500"));
-    displayCalculatedTime(deadlineHenryPromo - currentTime, document.getElementById("timer-henry4500"));
-
-    // Mise à jour du timer global affiché dans le header
-    const globalTimerEl = document.getElementById("henryGlobalTimer");
-    if (globalTimerEl) {
-      const diff = deadlineHenryPromo - currentTime;
-      if (diff <= 0) {
-        const grid = document.getElementById("henryPromoGrid");
-        const section = document.getElementById("henryPromoSection");
-        if (grid) grid.style.display = "none";
-        if (section) section.style.display = "none";
-      } else {
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-        globalTimerEl.innerText = `${days}${langData[lang].d} ${hours}${langData[lang].h} ${minutes}${langData[lang].m} ${seconds}${langData[lang].s}`;
-      }
-    }
-  }
-
-  function displayCalculatedTime(distance, element) {
-    if (!element) return;
-
-    if (distance <= 0) {
-      const card = element.closest(".card");
-      if (card) card.style.display = "none";
+    if (diff <= 0) {
+      if (wrapper) wrapper.style.display = "none";
       return;
     }
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    const formatted = formatDuration(diff);
+    const timerIds = [
+      "finAnneeGlobalTimer",
+      "timer-promo190",
+      "timer-promo800",
+      "timer-promo1500",
+      "timer-promo-bundle"
+    ];
 
-    element.innerText = `${days}${langData[lang].d} ${hours}${langData[lang].h} ${minutes}${langData[lang].m} ${seconds}${langData[lang].s}`;
+    timerIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.innerText = formatted;
+    });
   }
 
   setInterval(renderLiveTimers, 1000);
